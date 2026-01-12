@@ -1,0 +1,100 @@
+{% extends 'base.html' %}
+
+{% block title %}Your Fitness Recommendations{% endblock %}
+
+{# Optional: If these styles are unique to this page, put them here.
+   If they are general site styles, move them to style.css or base.html's head_styles block. #}
+{% block head %}
+<style>
+    body {
+        /* Remove display: flex, justify-content, align-items, min-height, margin, padding here
+           if you want it to flow naturally within base.html's container. */
+        background-color: #f5f7fa; /* Keep background color */
+        /* You might need to adjust margins/padding from base.html's container */
+    }
+    .card {
+        background: white;
+        border-radius: 15px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        padding: 40px;
+        max-width: 700px;
+        width: 100%;
+        text-align: center;
+        margin: 0 auto; /* Center the card if it's not full width */
+    }
+    h1 {
+        color: #2c3e50;
+        margin-bottom: 10px;
+    }
+    .subtitle {
+        color: #7f8c8d;
+        margin-bottom: 30px;
+    }
+    .section {
+        margin: 30px 0;
+        text-align: left;
+    }
+    h2 {
+        color: #3498db;
+        border-bottom: 2px solid #3498db;
+        padding-bottom: 8px;
+        display: inline-block;
+    }
+    .recommendation-item {
+        background: #f8f9fa;
+        padding: 15px;
+        margin: 10px 0;
+        border-radius: 8px;
+        border-left: 4px solid #3498db;
+    }
+    .no-recommendations {
+        color: #95a5a6;
+        font-style: italic;
+        padding: 15px;
+        background: #f8f9fa;
+        border-radius: 8px;
+    }
+    .disclaimer {
+        margin-top: 40px;
+        padding: 15px;
+        background: #fff8e1;
+        border-radius: 8px;
+        font-size: 14px;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="card"> {# You might not need the .container from base.html if this card takes full width #}
+    <h1>Your Personalized Fitness Recommendations</h1>
+    <p class="subtitle">Based on your profile, here are tailored suggestions to help you reach your fitness goals</p>
+
+    <div class="section">
+        <h2>Recommended Exercises</h2>
+        {# Example of dynamic content: #}
+        {% if exercises %}
+            {% for exercise in exercises %}
+                <div class="recommendation-item">{{ exercise }}</div>
+            {% endfor %}
+        {% else %}
+            <p class="no-recommendations">No exercise recommendations available yet. Please complete your fitness profile.</p>
+        {% endif %}
+    </div>
+
+    <div class="section">
+        <h2>Recommended Yoga Poses</h2>
+        {# Example of dynamic content: #}
+        {% if yoga_poses %}
+            {% for pose in yoga_poses %}
+                <div class="recommendation-item">{{ pose }}</div>
+            {% endfor %}
+        {% else %}
+            <p class="no-recommendations">No yoga recommendations available yet.</p>
+        {% endif %}
+    </div>
+
+    <div class="disclaimer">
+        Remember to consult with a healthcare professional or certified fitness trainer before starting any new exercise program.
+    </div>
+</div>
+{% endblock %}

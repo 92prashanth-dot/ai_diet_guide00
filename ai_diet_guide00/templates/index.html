@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+
+{% block title %}AI DIET AND FITNESS GUIDE - Home{% endblock %}
+
+{% block head_styles %}
+    {# Add custom styles specific to the index page for 3D effect #}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/index_3d.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="jumbotron jumbotron-3d text-center py-5">
+    <h1 class="display-4 animate-pop-in">AI DIET AND FITNESS GUIDE</h1>
+    <p class="lead animate-slide-up">Your Personalized Path to a Healthier Lifestyle</p>
+    <hr class="my-4 animate-fade-in">
+    <p class="animate-fade-in-late">Discover customized meal plans and fitness recommendations tailored just for you.</p>
+    <a class="btn btn-primary btn-lg animate-pop-in-late me-3" href="{{ url_for('register', type='diet') }}" role="button">Get Diet Plan</a>
+    <a class="btn btn-outline-light btn-lg animate-pop-in-late" href="{{ url_for('register', type='fitness') }}" role="button">Get Fitness Plan</a>
+</div>
+
+{# MODIFICATION HERE: Removed my-5 or mt-3. Just 'feature-section' or 'feature-section mt-0' #}
+<div class="container feature-section">
+    <h2 class="mb-4 text-center">Why Choose AI Health Guide?</h2>
+    <div class="row">
+        <div class="col-md-4 mb-4">
+            <i class="bi bi-person-fill-check"></i>
+            <h3>Personalized Plans</h3>
+            <p>Get meal and fitness recommendations tailored to your unique body data, goals, and preferences.</p>
+        </div>
+        <div class="col-md-4 mb-4">
+            <i class="bi bi-graph-up-arrow"></i>
+            <h3>Track Your Progress</h3>
+            <p>Monitor your journey and see how you're progressing towards your health and fitness goals.</p>
+        </div>
+        <div class="col-md-4 mb-4">
+            <i class="bi bi-chat-dots"></i>
+            <h3>Expert Guidance (AI-Powered)</h3>
+            <p>Leverage intelligent recommendations designed to optimize your health outcomes.</p>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

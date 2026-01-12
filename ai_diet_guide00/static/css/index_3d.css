@@ -1,0 +1,142 @@
+/* static/css/index_3d.css */
+
+/* Base container for 3D perspective */
+body {
+    perspective: 1000px; /* Establishes a 3D viewing context for children */
+}
+
+/* 3D Jumbotron Effect */
+.jumbotron-3d {
+    background: linear-gradient(135deg, #7abce0, #56d2cc);
+    color: white;
+    padding: 6rem 0; /* Slightly more padding */
+    border-radius: 15px; /* Rounded corners */
+    margin-bottom: 2rem;
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3); /* Stronger shadow */
+    transform: rotateX(5deg) rotateY(-5deg) scale(0.98); /* Initial subtle 3D tilt */
+    transition: transform 0.5s ease-out, box-shadow 0.5s ease-out; /* Smooth transition */
+    transform-style: preserve-3d; /* Ensures children participate in 3D space */
+    position: relative;
+    z-index: 1; /* Ensure it stays above other elements */
+}
+
+.jumbotron-3d::before { /* Pseudo-element for a subtle background depth */
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.1); /* Dark overlay */
+    transform: translateZ(-20px) scale(1.05); /* Pushed back, slightly larger */
+    border-radius: 15px;
+    filter: blur(5px);
+    opacity: 0.7;
+    transition: transform 0.5s ease-out, opacity 0.5s ease-out;
+}
+
+.jumbotron-3d:hover {
+    transform: rotateX(0deg) rotateY(0deg) scale(1); /* Straighten up on hover */
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.4); /* Deeper shadow on hover */
+}
+
+.jumbotron-3d:hover::before {
+    transform: translateZ(-10px) scale(1.02); /* Bring background slightly forward on hover */
+    opacity: 0.9;
+}
+
+/* Text and Button styling within the 3D Jumbotron */
+.jumbotron-3d h1.display-4 {
+    font-size: 4.5rem; /* Larger font for main title */
+    font-weight: 800;
+    color: #ffffff;
+    text-shadow: 0 5px 10px rgba(0, 0, 0, 0.4); /* More prominent text shadow */
+    margin-bottom: 1.5rem;
+    position: relative; /* Needed for z-index */
+    z-index: 2; /* Keep text above pseudo-element */
+}
+
+.jumbotron-3d p.lead {
+    font-size: 1.8rem;
+    margin-bottom: 2rem;
+    text-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+    position: relative;
+    z-index: 2;
+}
+
+.jumbotron-3d hr.my-4 {
+    border-color: rgba(255, 255, 255, 0.5);
+    width: 60%;
+    margin: 1.5rem auto;
+    position: relative;
+    z-index: 2;
+}
+
+.jumbotron-3d p:not(.lead) { /* For the smaller paragraph */
+    font-size: 1.2rem;
+    margin-bottom: 2.5rem;
+    position: relative;
+    z-index: 2;
+}
+
+.jumbotron-3d .btn-lg {
+    padding: 1rem 3rem;
+    font-size: 1.4rem;
+    border-radius: 50px;
+    margin-top: 1rem;
+    transform: translateZ(10px); /* Push buttons slightly forward in 3D space */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    position: relative;
+    z-index: 2;
+}
+
+.jumbotron-3d .btn-lg:hover {
+    transform: translateZ(20px) translateY(-3px); /* Push buttons more forward and lift on hover */
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.3);
+}
+
+/* Basic Animations for elements inside the 3D jumbotron */
+@keyframes popIn {
+    0% { opacity: 0; transform: scale(0.5) translateY(20px); }
+    100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes slideUp {
+    0% { opacity: 0; transform: translateY(30px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+    0% { opacity: 0; }
+    100% { opacity: 1; }
+}
+
+/* Apply animations with delays */
+.jumbotron-3d .animate-pop-in { animation: popIn 0.8s ease-out forwards; }
+.jumbotron-3d .animate-slide-up { animation: slideUp 0.8s ease-out 0.2s forwards; opacity: 0; }
+.jumbotron-3d .animate-fade-in { animation: fadeIn 1s ease-out 0.4s forwards; opacity: 0; }
+.jumbotron-3d .animate-fade-in-late { animation: fadeIn 1s ease-out 0.6s forwards; opacity: 0; }
+.jumbotron-3d .animate-pop-in-late { animation: popIn 0.8s ease-out 0.8s forwards; opacity: 0; }
+
+/* Ensure base.html does not interfere with index.html's jumbotron styling */
+/* Override specific jumbotron styles from style.css for jumbotron-3d */
+/* This ensures that the global jumbotron styling does not override the specific 3D styling. */
+.jumbotron.jumbotron-3d {
+    background: linear-gradient(135deg, #1f89c2, #0bf1de) !important; /* Force this background */
+    border-radius: 15px !important;
+    margin-bottom: 2rem !important;
+    padding: 6rem 0 !important;
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3) !important;
+}
+
+.jumbotron.jumbotron-3d h1.display-4 {
+    font-size: 4.5rem !important;
+    font-weight: 800 !important;
+    color: #ffffff !important;
+    text-shadow: 0 5px 10px rgba(0, 0, 0, 0.4) !important;
+}
+
+.jumbotron.jumbotron-3d .btn-lg {
+    padding: 1rem 3rem !important;
+    font-size: 1.4rem !important;
+}

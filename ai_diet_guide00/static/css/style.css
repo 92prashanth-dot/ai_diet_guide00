@@ -1,0 +1,206 @@
+/* General Body and Text Styling */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Your preferred font */
+    color: #333; /* Default text color */
+    line-height: 1.6;
+    background-color: #f8f9fa; /* Light gray background */
+}
+
+/* Center all text elements by default */
+h1, h2, h3, h4, h5, h6, p, label, a, button, div.card {
+    text-align: center;
+}
+
+/* Override text-align for form labels to left */
+.form-label {
+    text-align: left !important;
+    display: block; /* Ensure it takes full width for text-align to work */
+    margin-bottom: 0.5rem;
+}
+
+
+/* Navbar Styling */
+.navbar {
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+    background-color: #ffffff !important; /* White navbar background */
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1); /* Subtle shadow for depth */
+}
+
+.navbar-brand-centered {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1000;
+    width: fit-content;
+}
+
+.navbar-brand-centered h1 {
+    font-family: 'Bodoni MT Black', Gadget, sans-serif; /* Keep specific font for title */
+    font-size: 3.2rem; /* Slightly smaller for general pages */
+    font-weight: 900;
+    color: #0a144d;
+    text-shadow: 1px 1px 2px rgba(139, 238, 236, 0.3);
+    letter-spacing: 0.5px;
+    margin: 0;
+    white-space: nowrap;
+}
+
+/* Adjust font size for the "My Health App" title */
+.navbar-brand-centered h1:not(.ai-health-guide) { /* If you don't use a special class, this will apply to the smaller title */
+    font-size: 2.5rem; /* Smaller size for other pages */
+    color: #444; /* Different color for generic title */
+}
+
+
+.navbar-nav .nav-link {
+    color: #007bff; /* Link color */
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.navbar-nav .nav-link:hover {
+    color: #0056b3;
+}
+
+/* General Link Styling */
+a {
+    color: #007bff;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+a:hover {
+    color: #0056b3;
+    text-decoration: underline;
+}
+
+/* Button Styling (Bootstrap's btn-primary is already good, but you can enhance) */
+.btn-primary {
+    background-color: #007bff;
+    border-color: #007bff;
+    transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+    background-color: #0056b3;
+    border-color: #0056b3;
+    transform: translateY(-1px);
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+/* Card Styling (for login/register forms) */
+.card {
+    border: none;
+    border-radius: 15px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.08); /* More subtle shadow */
+    background-color: #fff;
+    padding: 30px; /* Increased padding */
+}
+
+/* Form Control Styling */
+.form-control {
+    border-radius: 8px;
+    border: 1px solid #ced4da;
+    padding: 10px 15px;
+    font-size: 1rem;
+}
+
+.form-control:focus {
+    border-color: #80bdff;
+    box-shadow: 0 0 0 0.25rem rgba(0, 123, 255, 0.25);
+}
+
+
+/* Jumbotron (Hero Section) - keeping existing styles */
+.jumbotron {
+    background: linear-gradient(135deg, #7abce0, #56d2cc);
+    color: white;
+    padding:5rem 0;
+    border-radius: 0;
+    margin-bottom: 0;
+}
+
+.jumbotron h1.display-4 {
+    font-size: 3.8rem;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.2);
+}
+
+.jumbotron .lead {
+    font-size: 1.5rem;
+    margin-bottom: 2.5rem;
+}
+
+.jumbotron .btn-lg {
+    padding: 0.8rem 2.5rem;
+    font-size: 1.2rem;
+    border-radius: 50px;
+    transition: all 0.3s ease;
+}
+
+.jumbotron .btn-primary {
+    background-color: #007bff;
+    border-color: #007bff;
+}
+
+.jumbotron .btn-primary:hover {
+    background-color: #0056b3;
+    border-color: #0056b3;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+.jumbotron .btn-outline-light {
+    border-color: rgba(255,255,255,0.7);
+    color: white;
+}
+
+.jumbotron .btn-outline-light:hover {
+    background-color: rgba(255,255,255,0.15);
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+/* Features Section */
+.feature-section {
+    padding: 5rem 0;
+    background-color: #f8f9fa;
+}
+
+.feature-section h3 {
+    font-weight: 600;
+    color: #343a40;
+    margin-top: 1rem;
+    margin-bottom: 0.8rem;
+}
+
+.feature-section .bi {
+    font-size: 3.5em !important;
+    color: #28a745;
+    margin-bottom: 0.5rem;
+}
+
+.feature-section p {
+    color: #6c757d;
+}
+
+/* Responsive adjustments for navbar brand */
+@media (max-width: 991.98px) {
+    .navbar-brand-centered {
+        position: static;
+        transform: none;
+        text-align: center;
+        width: 100%;
+        order: -1;
+        margin-bottom: 10px;
+    }
+    .navbar-brand-centered h1 {
+        font-size: 1.8rem;
+    }
+    .navbar-collapse {
+        text-align: center;
+    }
+}

@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% block title %}Complete Your Fitness Profile{% endblock %}
+{% block content %}
+<h2 class="mb-4 text-center">Complete Your Fitness Profile</h2>
+<div class="card p-4 shadow-sm rounded-lg">
+    <form method="POST">
+        {# General Health Fields (might be pre-filled from diet dashboard or updated here) #}
+        <div class="mb-3">
+            <label for="age" class="form-label">Age</label>
+            <input type="number" class="form-control" id="age" name="age" value="{{ user_data.age if user_data and user_data.age is not none else '' }}" required>
+        </div>
+        <div class="mb-3">
+            <label for="gender" class="form-label">Gender</label>
+            <select class="form-select" id="gender" name="gender" required>
+                <option value="">Select Gender</option>
+                <option value="male" {% if user_data and user_data.gender == 'male' %}selected{% endif %}>Male</option>
+                <option value="female" {% if user_data and user_data.gender == 'female' %}selected{% endif %}>Female</option>
+                <option value="other" {% if user_data and user_data.gender == 'other' %}selected{% endif %}>Other</option>
+            </select>
+        </div>
+        <div class="mb-3">
+            <label for="weight" class="form-label">Weight (kg)</label>
+            <input type="number" step="0.1" class="form-control" id="weight" name="weight" value="{{ user_data.weight if user_data and user_data.weight is not none else '' }}" required>
+        </div>
+        <div class="mb-3">
+            <label for="height" class="form-label">Height (cm)</label>
+            <input type="number" step="0.1" class="form-control" id="height" name="height" value="{{ user_data.height if user_data and user_data.height is not none else '' }}" required>
+        </div>
+        <div class="mb-3">
+            <label for="activity_level" class="form-label">Activity Level</label>
+            <select class="form-select" id="activity_level" name="activity_level" required>
+                <option value="">Select Activity Level</option>
+                <option value="sedentary" {% if user_data and user_data.activity_level == 'sedentary' %}selected{% endif %}>Sedentary (little or no exercise)</option>
+                <option value="light" {% if user_data and user_data.activity_level == 'light' %}selected{% endif %}>Lightly Active (light exercise/sports 1-3 days/week)</option>
+                <option value="moderate" {% if user_data and user_data.activity_level == 'moderate' %}selected{% endif %}>Moderately Active (moderate exercise/sports 3-5 days/week)</option>
+                <option value="active" {% if user_data and user_data.activity_level == 'active' %}selected{% endif %}>Very Active (hard exercise/sports 6-7 days/week)</option>
+                <option value="very_active" {% if user_data and user_data.activity_level == 'very_active' %}selected{% endif %}>Extremely Active (very hard exercise/physical job)</option>
+            </select>
+        </div>
+        {# Goal field might also be shared, ensure consistency or separate if needed #}
+        <div class="mb-3">
+            <label for="goal" class="form-label">Overall Health Goal</label>
+            <select class="form-select" id="goal" name="goal" required>
+                <option value="">Select Goal</option>
+                <option value="lose_weight" {% if user_data and user_data.goal == 'lose_weight' %}selected{% endif %}>Lose Weight</option>
+                <option value="maintain_weight" {% if user_data and user_data.goal == 'maintain_weight' %}selected{% endif %}>Maintain Weight</option>
+                <option value="gain_weight" {% if user_data and user_data.goal == 'gain_weight' %}selected{% endif %}>Gain Weight</option>
+            </select>
+        </div>
+
+        <hr class="my-4">
+
+        {# Fitness Specific Field #}
+        <div class="mb-3">
+            <label for="fitness_goal" class="form-label">Primary Fitness Goal</label>
+            <select class="form-select" id="fitness_goal" name="fitness_goal" required>
+                <option value="">Select Fitness Goal</option>
+                <option value="general wellness" {% if user_data and user_data.fitness_goal == 'general wellness' %}selected{% endif %}>General Wellness</option>
+                <option value="lose weight" {% if user_data and user_data.fitness_goal == 'lose weight' %}selected{% endif %}>Lose Weight</option>
+                <option value="gain muscle" {% if user_data and user_data.fitness_goal == 'gain muscle' %}selected{% endif %}>Gain Muscle</option>
+                <option value="improve flexibility" {% if user_data and user_data.fitness_goal == 'improve flexibility' %}selected{% endif %}>Improve Flexibility</option>
+                <option value="improve endurance" {% if user_data and user_data.fitness_goal == 'improve endurance' %}selected{% endif %}>Improve Endurance</option>
+            </select>
+        </div>
+
+        <button type="submit" class="btn btn-primary w-100 rounded-pill">Save Fitness Profile</button>
+    </form>
+</div>
+{% endblock %}
